@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MineShop" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta
+      name="description"
+      content="MineShop — учебный интернет-магазин блоков и предметов Minecraft"
+    />
+    <title>MineShop — магазин блоков Minecraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Изящная деградация: контент без JavaScript -->
+    <noscript>
+      <style>
+        /* Сброс стилей */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+          font-family: 'Manrope', system-ui, sans-serif;
+          background: black;
+          color: #f5f5f4;
+          line-height: 1.6;
+        }
+        
+        /* Header */
+        .ns-header {
+          position: sticky;
+          top: 0;
+          background: rgba(12, 10, 9, 0.95);
+          backdrop-filter: blur(8px);
+          border-bottom: 1px solid BLACK;
+          padding: 12px 16px;
+          z-index: 100;
+        }
+        .ns-header__inner {
+          max-width: 1280px;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+        .ns-logo {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          text-decoration: none;
+          color: green;
+          font-family: 'Press Start 2P', monospace;
+          font-size: 11px;
+        }
+        .ns-logo__icon {
+          width: 36px;
+          height: 36px;
+          background: green;
+          border-radius: 8px;
+          display: grid;
+          place-items: center;
+          color: black;
+          font-weight: bold;
+        }
+        .ns-nav {
+          display: flex;
+          gap: 8px;
+          margin-left: auto;
+        }
+        .ns-nav a {
+          color: #e7e5e4;
+          text-decoration: none;
+          padding: 8px 12px;
+          border-radius: 8px;
+          font-size: 14px;
+        }
+        .ns-nav a:hover {
+          background: BLACK;
+          color: green;
+        }
+        
+        /* Banner */
+        .ns-banner {
+          min-height: 52vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 64px 16px;
+          background: radial-gradient(circle at 20% 20%, darkgreen, transparent 40%),
+                      radial-gradient(circle at 80% 0%, darkgray, transparent 35%),
+                      black;
+        }
+        .ns-banner__content {
+          max-width: 800px;
+        }
+        .ns-banner__label {
+          font-size: 18px;
+          text-transform: uppercase;
+          letter-spacing: 0.2em;
+          color: green;
+          margin-bottom: 12px;
+        }
+        .ns-banner__title {
+          font-family: 'Press Start 2P', monospace;
+          font-size: 24px;
+          color: white;
+          margin-bottom: 16px;
+          line-height: 1.5;
+        }
+        .ns-banner__text {
+          color: lightgray;
+          font-size: 16px;
+          margin-bottom: 32px;
+        }
+        .ns-banner__btn {
+          display: inline-block;
+          background: green;
+          color: black;
+          padding: 12px 20px;
+          border-radius: 12px;
+          text-decoration: none;
+          font-weight: 600;
+        }
+        
+        /* Products */
+        .ns-products {
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 48px 16px;
+        }
+        .ns-products__title {
+          font-size: 24px;
+          font-weight: bold;
+          margin-bottom: 24px;
+        }
+        .ns-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 16px;
+        }
+        .ns-card {
+          background: black;
+          border: 1px solid gray;
+          border-radius: 16px;
+          overflow: hidden;
+          transition: transform 0.2s;
+        }
+        .ns-card:hover {
+          transform: translateY(-4px);
+        }
+        .ns-card__img {
+          width: 100%;
+          height: 180px;
+          object-fit: contain;
+          background: black;
+        }
+        .ns-card__body {
+          padding: 16px;
+        }
+        .ns-card__category {
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: green;
+          margin-bottom: 8px;
+        }
+        .ns-card__title {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+        .ns-card__meta {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 12px;
+        }
+        .ns-card__price {
+          font-size: 18px;
+          font-weight: bold;
+          color: darksalmon;
+        }
+        .ns-card__rating {
+          font-size: 14px;
+          color: gray;
+        }
+        
+        /* Footer */
+        .ns-footer {
+          border-top: 1px solid BLACK;
+          padding: 40px 16px;
+          margin-top: 48px;
+        }
+        .ns-footer__inner {
+          max-width: 1280px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 32px;
+        }
+        .ns-footer__title {
+          font-family: 'Press Start 2P', monospace;
+          font-size: 10px;
+          color: green;
+          margin-bottom: 12px;
+        }
+        .ns-footer__text {
+          font-size: 14px;
+          color: lightgray;
+        }
+        .ns-footer__nav {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .ns-footer__nav a {
+          color: lightgray;
+          text-decoration: none;
+          font-size: 14px;
+        }
+        .ns-footer__nav a:hover {
+          color: green;
+        }
+        .ns-footer__contact {
+          font-size: 14px;
+          color: lightgray;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 8px;
+        }
+        
+        /* Warning */
+        .ns-warning {
+          max-width: 800px;
+          margin: 2px auto;
+          padding: 4px;
+          background: red;
+          border-radius: 12px;
+          color: white;
+          text-align: center;
+          font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+          .ns-banner__title { font-size: 18px; }
+          .ns-grid { grid-template-columns: 1fr; }
+          .ns-nav { display: none; }
+        }
+      </style>
+      
+      <!-- Header -->
+      <header class="ns-header">
+        <div class="ns-header__inner">
+          <a href="/" class="ns-logo">
+            <span class="ns-logo__icon">M</span>
+            <span>MineShop</span>
+          </a>
+              <!-- Warning -->
+          <div class="ns-warning">
+            ️ Для полноценной работы магазина (корзина, поиск, фильтры, оформление заказа) включите JavaScript в настройках браузера.
+          </div>
+          <nav class="ns-nav">
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+          </nav>
+        </div>
+      </header>
+      
+      <!-- Banner -->
+      <section class="ns-banner">
+        <div class="ns-banner__content">
+          <p class="ns-banner__label">Мы открыты 24/7</p>
+          <h1 class="ns-banner__title">MineShop</h1>
+          <p class="ns-banner__text">
+            Блоки, руда, броня и редкости Minecraft.
+          </p>
+          <a href="#catalog" class="ns-banner__btn">В каталог</a>
+        </div>
+      </section>
+      
+      <!-- Products -->
+      <section class="ns-products" id="catalog">
+        <h2 class="ns-products__title">Популярные товары</h2>
+        <div class="ns-grid">
+          <!-- Карточка 1 -->
+          <article class="ns-card">
+            <img src="/images/Lapis_block_1.png" alt="Алмазный блок" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Блоки</p>
+              <h3 class="ns-card__title">Алмазный блок</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Сверкающий куб из драгоценного камня.</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">1299 ₽</span>
+                <span class="ns-card__rating">★ 4.9</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Карточка 2 -->
+          <article class="ns-card">
+            <img src="/images/emerald_ore_1.png" alt="Изумрудная руда" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Руда</p>
+              <h3 class="ns-card__title">Изумрудная руда</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Ценная жила из горных недр.</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">890 ₽</span>
+                <span class="ns-card__rating">★ 4.6</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Карточка 3 -->
+          <article class="ns-card">
+            <img src="/images/nezerite_1.png" alt="Незеритовый слиток" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Редкости</p>
+              <h3 class="ns-card__title">Незеритовый слиток</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Сплав древних обломков и золота.</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">2490 ₽</span>
+                <span class="ns-card__rating">★ 5.0</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Карточка 4 -->
+          <article class="ns-card">
+            <img src="/images/golden_apple_1.png" alt="Золотое яблоко" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Еда</p>
+              <h3 class="ns-card__title">Золотое яблоко</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Восстанавливает здоровье и даёт регенерацию.</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">320 ₽</span>
+                <span class="ns-card__rating">★ 4.8</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Карточка 5 -->
+          <article class="ns-card">
+            <img src="/images/diamond_sword_1.png" alt="Алмазный меч" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Оружие</p>
+              <h3 class="ns-card__title">Алмазный меч</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Одно из лучших оружий в Minecraft</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">980 ₽</span>
+                <span class="ns-card__rating">★ 4.7</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Карточка 6 -->
+          <article class="ns-card">
+            <img src="/images/Elytra_1.png" alt="Элитры" class="ns-card__img" />
+            <div class="ns-card__body">
+              <p class="ns-card__category">Редкости</p>
+              <h3 class="ns-card__title">Элитры</h3>
+              <p style="font-size: 14px; color: lightgray; margin-top: 8px;">Предмет, позволяющий летать.</p>
+              <div class="ns-card__meta">
+                <span class="ns-card__price">4990 ₽</span>
+                <span class="ns-card__rating">★ 5.0</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
+      <!-- Footer -->
+      <footer class="ns-footer" id="about">
+        <div class="ns-footer__inner">
+          <div>
+            <h3 class="ns-footer__title">MineShop</h3>
+            <p class="ns-footer__text">
+              Магазин блоков и предметов Minecraft. 
+            </p>
+            <p class="ns-footer__text">
+              by Vladislav. 2026. 
+            </p>
+          </div>
+          <nav class="ns-footer__nav">
+            <a href="#catalog">Каталог</a>
+            <a href="#cart">Корзина</a>
+            <a href="#about">О нас</a>
+          </nav>
+          <div >
+            <p class="ns-footer__contact">+7 (963) 217-09-54</p>
+            <p class="ns-footer__contact">shop@mineshop.ru</p>
+            <p class="ns-footer__contact">г.Москва, ул.Ленина д.4</p>
+          </div>
+        </div>
+      </footer>
+    </noscript>
+  </body>
+</html>

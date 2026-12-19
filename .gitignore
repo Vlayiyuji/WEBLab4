@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+vapid.json
+server-data.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
